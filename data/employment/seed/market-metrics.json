@@ -1,0 +1,77 @@
+[
+  {
+    "metricId": "market_cheonan_display_ai",
+    "roleCategory": "천안 디스플레이·AI 품질",
+    "aliases": [
+      "천안",
+      "디스플레이",
+      "반도체",
+      "AI",
+      "품질",
+      "데이터",
+      "제조",
+      "스마트팩토리"
+    ],
+    "occupationCodeHint": "13400",
+    "marketScore": 88,
+    "mismatchRisk": "medium",
+    "sourceId": "chungnam_manufacturing_companies",
+    "evidence": "충청남도 제조업체 현황과 고용·노동 통계를 근거로 천안 제조 데이터 직무를 초기 매칭 축으로 설정했습니다."
+  },
+  {
+    "metricId": "market_asan_mobility_battery",
+    "roleCategory": "아산 모빌리티·배터리 데이터",
+    "aliases": [
+      "아산",
+      "모빌리티",
+      "자동차",
+      "배터리",
+      "전장",
+      "IoT",
+      "데이터",
+      "제조"
+    ],
+    "occupationCodeHint": "13400",
+    "marketScore": 86,
+    "mismatchRisk": "medium",
+    "sourceId": "chungnam_manufacturing_companies",
+    "evidence": "충남 제조업체 현황과 기업 유치 흐름을 함께 사용해 아산권 모빌리티·배터리 데이터 직무의 기회를 설명합니다."
+  },
+  {
+    "metricId": "market_dangjin_energy_materials",
+    "roleCategory": "당진 에너지·소재 현장 데이터",
+    "aliases": [
+      "당진",
+      "에너지",
+      "소재",
+      "철강",
+      "안전",
+      "현장",
+      "설비",
+      "데이터"
+    ],
+    "occupationCodeHint": "13400",
+    "marketScore": 82,
+    "mismatchRisk": "medium",
+    "sourceId": "kma_asos_weather_observation",
+    "evidence": "기상청 ASOS 관측자료를 보조 근거로 현장·통근 리스크를 면접 전 체크리스트에 포함합니다."
+  },
+  {
+    "metricId": "market_seosan_bio_public_service",
+    "roleCategory": "서산 바이오·공공서비스 데이터",
+    "aliases": [
+      "서산",
+      "바이오",
+      "헬스케어",
+      "공공",
+      "서비스",
+      "운영",
+      "행정데이터"
+    ],
+    "occupationCodeHint": "13200",
+    "marketScore": 79,
+    "mismatchRisk": "low",
+    "sourceId": "chungnam_employment_labor_statistics",
+    "evidence": "충남 고용과 노동 통계를 활용해 지역 공공서비스·운영 직무의 수급과 정착 가능성을 설명합니다."
+  }
+]

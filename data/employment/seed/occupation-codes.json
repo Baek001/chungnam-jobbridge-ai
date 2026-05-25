@@ -1,0 +1,464 @@
+[
+  {
+    "categoryId": "12202",
+    "major": "",
+    "middle": "",
+    "minor": "인사·노무·교육·총무·감사 부서장",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "12",
+    "major": "",
+    "middle": "교육·법률·복지·의료·예술·방송·정보통신 등 전문서비스 관리직",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "13200",
+    "major": "",
+    "middle": "",
+    "minor": "교육 관리자(부서장)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "13700",
+    "major": "",
+    "middle": "",
+    "minor": "정보통신 관리자(부서장)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "22201",
+    "major": "",
+    "middle": "",
+    "minor": "인사·노무 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "22202",
+    "major": "",
+    "middle": "",
+    "minor": "HRD·교육·훈련 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "26200",
+    "major": "",
+    "middle": "",
+    "minor": "인사·교육·훈련 사무원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "26201",
+    "major": "",
+    "middle": "",
+    "minor": "인사 사무원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "26202",
+    "major": "",
+    "middle": "",
+    "minor": "노무 사무원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "26203",
+    "major": "",
+    "middle": "",
+    "minor": "교육·훈련 사무원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "215200",
+    "major": "",
+    "middle": "",
+    "minor": "대학 교육 조교(TA) 및 연구 조교(RA)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "29208",
+    "major": "",
+    "middle": "",
+    "minor": "고객 상담원(인터넷·통신)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "29503",
+    "major": "",
+    "middle": "",
+    "minor": "홈페이지 자료관리원(정보검색 포함)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "134301",
+    "major": "",
+    "middle": "",
+    "minor": "정보시스템 운영자",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "215200",
+    "major": "",
+    "middle": "",
+    "minor": "대학 교육 조교(TA) 및 연구 조교(RA)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "22",
+    "major": "",
+    "middle": "컴퓨터하드웨어·통신공학",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "131200",
+    "major": "",
+    "middle": "",
+    "minor": "통신공학 기술자 및 연구원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "131201",
+    "major": "",
+    "middle": "",
+    "minor": "통신기기·장비 개발자 및 연구원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "131202",
+    "major": "",
+    "middle": "",
+    "minor": "통신기술 개발자 및 통신망 운영 기술자",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "131203",
+    "major": "",
+    "middle": "",
+    "minor": "통신공사 감리 기술자",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "24",
+    "major": "",
+    "middle": "소프트웨어",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "133100",
+    "major": "",
+    "middle": "",
+    "minor": "시스템 소프트웨어 개발자",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "133101",
+    "major": "",
+    "middle": "",
+    "minor": "시스템 소프트웨어 개발자(프로그래머)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "133102",
+    "major": "",
+    "middle": "",
+    "minor": "펌웨어 및 임베디드 소프트웨어 프로그래머",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "133200",
+    "major": "",
+    "middle": "",
+    "minor": "응용 소프트웨어 개발자",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "133203",
+    "major": "",
+    "middle": "",
+    "minor": "범용 응용 소프트웨어 프로그래머(ERP,정보처리,재무관리 등)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "133204",
+    "major": "",
+    "middle": "",
+    "minor": "산업특화 응용 소프트웨어 프로그래머(국방,항공,교통,에너지,금융,자동차 등)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "25",
+    "major": "",
+    "middle": "데이터·네트워크 및 시스템 운영",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "134100",
+    "major": "",
+    "middle": "",
+    "minor": "데이터 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "134101",
+    "major": "",
+    "middle": "",
+    "minor": "데이터 설계 및 프로그래머",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "134102",
+    "major": "",
+    "middle": "",
+    "minor": "데이터 분석가(빅데이터 분석가)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "134103",
+    "major": "",
+    "middle": "",
+    "minor": "데이터베이스 운영·관리자",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "134301",
+    "major": "",
+    "middle": "",
+    "minor": "정보시스템 운영자",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "134900",
+    "major": "",
+    "middle": "",
+    "minor": "디지털 포렌식 전문가 및 기타 데이터·네트워크 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "26",
+    "major": "",
+    "middle": "정보 보안 및 통신·방송 송출",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "135000",
+    "major": "",
+    "middle": "",
+    "minor": "정보보안 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "135001",
+    "major": "",
+    "middle": "",
+    "minor": "정보보호 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "136000",
+    "major": "",
+    "middle": "",
+    "minor": "통신·방송송출 장비 기사",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "140600",
+    "major": "",
+    "middle": "",
+    "minor": "측량·지리정보 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "140602",
+    "major": "",
+    "middle": "",
+    "minor": "지도제작 및 지리정보시스템 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "3",
+    "major": "교육·법률·사회복지·경찰·소방 및 군인",
+    "middle": "",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "212300",
+    "major": "",
+    "middle": "",
+    "minor": "특수교육 교사",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "214900",
+    "major": "",
+    "middle": "",
+    "minor": "교육연수기관 및 기업체내 강사(리더십, 서비스마인드 등)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "35",
+    "major": "",
+    "middle": "장학관·교육조교(RA포함) 및 교사·보육 보조",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "215100",
+    "major": "",
+    "middle": "",
+    "minor": "장학관·연구관 및 교육 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "215102",
+    "major": "",
+    "middle": "",
+    "minor": "교재·교구 및 e-learning 교육 전문가",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "215200",
+    "major": "",
+    "middle": "",
+    "minor": "대학 교육 조교(TA) 및 연구 조교(RA)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "412002",
+    "major": "",
+    "middle": "",
+    "minor": "잡지·생활정보지 및 기타 기자",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "415102",
+    "major": "",
+    "middle": "",
+    "minor": "조명·전기·전자·통신 기기 디자이너",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "511502",
+    "major": "",
+    "middle": "",
+    "minor": "반려동물 훈련사(맹인견 조련사 포함)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "612106",
+    "major": "",
+    "middle": "",
+    "minor": "IT 기술영업원(전산장비,소프트웨어)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "613005",
+    "major": "",
+    "middle": "",
+    "minor": "텔레마케터(인터넷, 통신)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "75",
+    "major": "",
+    "middle": "통신서비스·온라인판매·상품대여·노점·이동판매 및 주유",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "615200",
+    "major": "",
+    "middle": "",
+    "minor": "통신 기기·서비스 판매원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "615201",
+    "major": "",
+    "middle": "",
+    "minor": "통신기기 판매원(핸드폰 판매 및 가입)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "615202",
+    "major": "",
+    "middle": "",
+    "minor": "통신서비스 판매원(인터넷,IPTV 가입)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "10",
+    "major": "설치·정비·생산-전기·전자·정보통신",
+    "middle": "",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "841900",
+    "major": "",
+    "middle": "",
+    "minor": "기타 정보통신기기 설치·수리원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "836005",
+    "major": "",
+    "middle": "",
+    "minor": "통신기기 부품·제품 조립원(핸드폰)",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "106",
+    "major": "",
+    "middle": "정보통신기기 설치·수리(컴퓨터,핸드폰)",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "841900",
+    "major": "",
+    "middle": "",
+    "minor": "기타 정보통신기기 설치·수리원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "107",
+    "major": "",
+    "middle": "방송·통신장비 및 케이블 설치·수리",
+    "minor": "",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "842200",
+    "major": "",
+    "middle": "",
+    "minor": "통신장비 설치·수리원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "842300",
+    "major": "",
+    "middle": "",
+    "minor": "방송·통신·인터넷 케이블 설치·수리원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "842301",
+    "major": "",
+    "middle": "",
+    "minor": "통신·인터넷 케이블 설치·수리원",
+    "sourceId": "keis_occupation_codes"
+  },
+  {
+    "categoryId": "511502",
+    "major": "",
+    "middle": "",
+    "minor": "반려동물 훈련사(맹인견 조련사 포함)",
+    "sourceId": "keis_occupation_codes"
+  }
+]

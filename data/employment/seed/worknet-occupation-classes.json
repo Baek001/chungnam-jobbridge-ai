@@ -1,0 +1,218 @@
+[
+  {
+    "KNOW직업대분류": "6",
+    "KNOW직업중분류": "1",
+    "KNOW직업소분류": "5",
+    "KNOW직업세분류": "2",
+    "KNOW직업세세분류": "3",
+    "KNOW직업명": "통신기기·서비스판매원",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "8",
+    "KNOW직업중분류": "4",
+    "KNOW직업소분류": "2",
+    "KNOW직업세분류": "2",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "통신장비설치·수리원",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "8",
+    "KNOW직업중분류": "4",
+    "KNOW직업소분류": "2",
+    "KNOW직업세분류": "3",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "방송·통신·인터넷케이블 설치·수리원",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "1",
+    "KNOW직업소분류": "0",
+    "KNOW직업세분류": "1",
+    "KNOW직업세세분류": "4",
+    "KNOW직업명": "교육학연구원",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "1",
+    "KNOW직업세분류": "2",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "통신기기·장비기술자",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "1",
+    "KNOW직업세분류": "2",
+    "KNOW직업세세분류": "2",
+    "KNOW직업명": "통신기술개발자",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "1",
+    "KNOW직업세분류": "2",
+    "KNOW직업세세분류": "3",
+    "KNOW직업명": "통신망운영기술자",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "2",
+    "KNOW직업세분류": "0",
+    "KNOW직업세세분류": "4",
+    "KNOW직업명": "정보통신컨설턴트 및 감리원",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "3",
+    "KNOW직업세분류": "1",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "시스템소프트웨어개발자",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "3",
+    "KNOW직업세분류": "2",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "응용소프트웨어개발자",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "4",
+    "KNOW직업세분류": "1",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "데이터베이스개발자",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "4",
+    "KNOW직업세분류": "1",
+    "KNOW직업세세분류": "2",
+    "KNOW직업명": "빅데이터분석가",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "4",
+    "KNOW직업세분류": "3",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "정보시스템운영자",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "5",
+    "KNOW직업세분류": "0",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "정보보안전문가",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업소분류": "6",
+    "KNOW직업세분류": "0",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "통신장비기사",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "2",
+    "KNOW직업중분류": "1",
+    "KNOW직업소분류": "4",
+    "KNOW직업세분류": "5",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "학습지·교육교구방문강사",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "3",
+    "KNOW직업중분류": "0",
+    "KNOW직업소분류": "7",
+    "KNOW직업세분류": "4",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "보건의료정보관리사",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "4",
+    "KNOW직업소분류": "0",
+    "KNOW직업세분류": "6",
+    "KNOW직업세세분류": "2",
+    "KNOW직업명": "지리정보시스템전문가",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "2",
+    "KNOW직업중분류": "1",
+    "KNOW직업소분류": "2",
+    "KNOW직업세분류": "3",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "특수교육교사",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "0",
+    "KNOW직업중분류": "1",
+    "KNOW직업소분류": "3",
+    "KNOW직업세분류": "7",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "정보통신관리자",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "0",
+    "KNOW직업중분류": "2",
+    "KNOW직업소분류": "2",
+    "KNOW직업세분류": "2",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "노무사",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "0",
+    "KNOW직업중분류": "2",
+    "KNOW직업소분류": "6",
+    "KNOW직업세분류": "2",
+    "KNOW직업세세분류": "1",
+    "KNOW직업명": "인사·교육·훈련사무원",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "1",
+    "KNOW직업중분류": "3",
+    "KNOW직업중분류명": "정보통신 연구개발직 및 공학기술직",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "2",
+    "KNOW직업중분류": "1",
+    "KNOW직업중분류명": "교육직",
+    "sourceId": "keis_worknet_occupation_classification"
+  },
+  {
+    "KNOW직업대분류": "8",
+    "KNOW직업중분류": "4",
+    "KNOW직업중분류명": "정보통신 설치·정비직",
+    "sourceId": "keis_worknet_occupation_classification"
+  }
+]

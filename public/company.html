@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기업 가입·에이전트 — 충남잡브릿지 AI / Chungnam JobBridge AI</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <nav class="nav"><div class="wrap nav-in"><a class="brand" href="./index.html"><span class="logo">CN</span><span>충남잡브릿지 AI</span></a><div class="nav-links"><a href="./demo.html">에이전트 데모</a><a href="./seeker.html">구직자 가입</a><a href="./index.html#data">활용 데이터</a></div></div></nav>
+  <main class="app-shell">
+    <div class="wrap app-grid">
+      <section class="panel light">
+        <div class="kicker">Company Agent</div>
+        <h1 class="h2">기업 가입 경로와 채용 조건 수정</h1>
+        <p class="sub">서비스 데모는 입력 없이도 볼 수 있습니다. 이 화면은 기업 가입 후 충남 기업 에이전트가 사용할 채용 조건을 직접 수정하거나 수동 테스트할 때 사용합니다.</p>
+        <form id="company-form" class="form-grid" autocomplete="on">
+          <div class="field"><label for="name">회사명/프로필명</label><input id="name" name="name" required placeholder="예: 테스트 기업 A"></div>
+          <div class="field"><label for="contact">담당자</label><input id="contact" name="contact" placeholder="예: 채용담당자"></div>
+          <div class="field"><label for="email">이메일</label><input id="email" name="email" type="email" placeholder="hr@example.com"></div>
+          <div class="field"><label for="officeDistrict">근무지/활동권</label><input id="officeDistrict" name="officeDistrict" placeholder="예: 충청남도, 첨단산단"></div>
+          <div class="field"><label for="industry">산업/분야</label><input id="industry" name="industry" placeholder="예: AI SaaS, 데이터 서비스"></div>
+          <div class="field"><label for="industryCode">직종/산업 코드 메모</label><input id="industryCode" name="industryCode" placeholder="예: 정보통신, 데이터 분석"></div>
+          <div class="field full"><label for="position">채용 직무</label><input id="position" name="position" required placeholder="예: 주니어 데이터 분석가"></div>
+          <div class="field full"><label for="requiredSkills">필수 역량</label><textarea id="requiredSkills" name="requiredSkills" placeholder="SQL, Python, 대시보드, 커뮤니케이션"></textarea></div>
+          <div class="field full"><label for="niceToHave">우대 역량</label><textarea id="niceToHave" name="niceToHave" placeholder="클라우드, ETL, FastAPI, 통계"></textarea></div>
+          <div class="field"><label for="workPolicy">근무 정책</label><select id="workPolicy" name="workPolicy"><option>하이브리드</option><option>원격 가능</option><option>상주</option><option>교육 병행 온보딩</option></select></div>
+          <div class="field"><label for="salaryRange">제안 보상</label><input id="salaryRange" name="salaryRange" placeholder="예: 3,500~4,200만원"></div>
+          <div class="field full"><label><input type="checkbox" name="trainingSupport" checked style="width:auto;margin-right:8px"> 부족 역량이 있으면 교육/훈련 연계를 검토할 수 있음</label></div>
+          <div class="field full"><div class="hero-actions" style="margin-top:6px"><button class="btn primary" type="submit">기업 가입/조건 저장 →</button><button class="btn ghost" type="button" id="fill-test">예시 조건 채우기</button><a class="btn ghost" href="./match.html">에이전트 매칭으로 이동</a></div></div>
+        </form>
+        <div id="company-status" class="status">아직 저장하지 않았습니다. 저장하면 기업 프로필 ID가 생성됩니다.</div>
+      </section>
+      <aside class="panel">
+        <div class="kicker">Live State</div>
+        <h2 style="margin:8px 0 18px">데모 진행 상태</h2>
+        <div class="timeline">
+          <div class="timeline-item" data-flow="seeker"><div class="timeline-dot">1</div><div><div class="timeline-title">구직자 프로필</div><div class="timeline-copy">먼저 저장되어 있으면 바로 매칭 가능</div></div></div>
+          <div class="timeline-item active" data-flow="company"><div class="timeline-dot">2</div><div><div class="timeline-title">기업 프로필</div><div class="timeline-copy">현재 페이지에서 입력·저장</div></div></div>
+          <div class="timeline-item" data-flow="match"><div class="timeline-dot">3</div><div><div class="timeline-title">에이전트 매칭</div><div class="timeline-copy">두 프로필로 추천/조율 실행</div></div></div>
+        </div>
+        <div class="card" style="margin-top:18px"><h3>저장된 ID</h3><p>세션: <span class="mono" id="flow-session">-</span></p><p>구직자: <span class="mono" id="flow-seeker-id">-</span></p><p>기업: <span class="mono" id="flow-company-id">-</span></p></div>
+        <div class="card" style="margin-top:18px"><h3>기업 에이전트 관점</h3><p>후보의 현재 역량뿐 아니라 교육으로 보완 가능한 갭, 임금 조율, 근무 조건 충돌을 분리해 최종면접 전 확인사항으로 정리합니다.</p></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap">기업 에이전트 · 채용 조건 수정 · 결과는 실제 API/DB로 생성</div></footer>
+  <script src="./app.js"></script>
+  <script>
+    JB.startFlow(); JB.renderFlowState();
+    document.getElementById('fill-test').addEventListener('click', function(){
+      const values={name:'테스트 기업 A',contact:'채용담당자',email:'hr@example.com',officeDistrict:'충청남도',industry:'AI SaaS / 데이터 서비스',industryCode:'정보통신·데이터 분석',position:'주니어 데이터 분석가',requiredSkills:'SQL, Python, 데이터 시각화, 커뮤니케이션',niceToHave:'클라우드, ETL, FastAPI, 통계',workPolicy:'하이브리드',salaryRange:'3,500~4,200만원'};
+      Object.entries(values).forEach(([k,v])=>{const el=document.querySelector('[name="'+k+'"]'); if(el) el.value=v;});
+      const chk=document.querySelector('[name="trainingSupport"]'); if(chk) chk.checked=true;
+    });
+    document.getElementById('company-form').addEventListener('submit', async function(event){
+      event.preventDefault();
+      try{
+        JB.setStatus('company-status','저장 중입니다. 기업 프로필을 DB에 기록합니다.','');
+        const sessionId = await JB.ensureSession();
+        const company = JB.readCompanyForm(event.currentTarget);
+        const result = await JB.api('/companies', {method:'POST', body:JSON.stringify({sessionId, company})});
+        localStorage.setItem(JB.keys.companyId, result.companyProfileId);
+        JB.setJson(JB.keys.company, result.company || company);
+        JB.setStatus('company-status','<b>저장 완료</b><br>기업 프로필 ID: <span class="mono">'+JB.esc(result.companyProfileId)+'</span><br><a class="btn small primary" style="margin-top:10px" href="./match.html">에이전트 매칭 생성하기 →</a>','ok');
+        JB.renderFlowState();
+      }catch(err){JB.setStatus('company-status','저장 실패: '+JB.esc(err.message),'err');}
+    });
+  </script>
+</body>
+</html>

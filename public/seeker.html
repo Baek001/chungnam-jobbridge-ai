@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>구직자 가입·에이전트 — 충남잡브릿지 AI / Chungnam JobBridge AI</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <nav class="nav"><div class="wrap nav-in"><a class="brand" href="./index.html"><span class="logo">CN</span><span>충남잡브릿지 AI</span></a><div class="nav-links"><a href="./index.html#data">활용 데이터</a><a href="./demo.html">에이전트 데모</a><a href="./company.html">기업 가입</a><a class="pill mint" href="./demo.html">간편 가입</a></div></div></nav>
+  <main class="app-shell">
+    <div class="wrap app-grid">
+      <section class="panel light">
+        <div class="kicker">Seeker Agent</div>
+        <h1 class="h2">구직자 가입 경로와 프로필 수정</h1>
+        <p class="sub">서비스 데모는 입력 없이도 볼 수 있습니다. 이 화면은 구직자 가입 후 충남 에이전트가 사용할 세부 조건을 직접 수정하거나 수동 테스트할 때 사용합니다.</p>
+        <form id="seeker-form" class="form-grid" autocomplete="on">
+          <div class="field"><label for="name">이름/프로필명</label><input id="name" name="name" required placeholder="예: 테스트 구직자 A"></div>
+          <div class="field"><label for="email">이메일</label><input id="email" name="email" type="email" placeholder="test-seeker@example.com"></div>
+          <div class="field"><label for="homeDistrict">거주/활동권</label><input id="homeDistrict" name="homeDistrict" placeholder="예: 충청남도, 아산시, 서산시"></div>
+          <div class="field"><label for="desiredRole">희망 직무</label><input id="desiredRole" name="desiredRole" required placeholder="예: 데이터 분석가, 백엔드 개발자"></div>
+          <div class="field"><label for="yearsExp">경력</label><input id="yearsExp" name="yearsExp" placeholder="예: 신입, 2년"></div>
+          <div class="field"><label for="commuteLimitMinutes">허용 출퇴근/근무 전환 시간</label><input id="commuteLimitMinutes" name="commuteLimitMinutes" type="number" min="0" value="45"></div>
+          <div class="field full"><label for="skills">보유 역량</label><textarea id="skills" name="skills" placeholder="Python, SQL, 데이터 시각화, FastAPI"></textarea></div>
+          <div class="field full"><label for="skillGaps">부족하거나 보완하고 싶은 역량</label><textarea id="skillGaps" name="skillGaps" placeholder="클라우드 운영, MLOps, 실무 프로젝트 경험"></textarea></div>
+          <div class="field"><label for="desiredWorkType">선호 근무형태</label><select id="desiredWorkType" name="desiredWorkType"><option>하이브리드</option><option>원격</option><option>상주</option><option>교육 병행 가능</option></select></div>
+          <div class="field"><label for="salaryExpectation">희망 보상</label><input id="salaryExpectation" name="salaryExpectation" placeholder="예: 3,600만원 이상"></div>
+          <div class="field full"><label for="targetDistricts">희망 지역/산업권</label><input id="targetDistricts" name="targetDistricts" placeholder="충청남도, 첨단산단, 상무지구, 아산시"></div>
+          <div class="field full"><label for="avoidConditions">피하고 싶은 조건</label><input id="avoidConditions" name="avoidConditions" placeholder="잦은 야근, 교육 없는 즉시 투입"></div>
+          <div class="field full"><div class="hero-actions" style="margin-top:6px"><button class="btn primary" type="submit">구직자 가입/프로필 저장 →</button><button class="btn ghost" type="button" id="fill-test">예시 프로필 채우기</button><a class="btn ghost" href="./company.html">기업 가입/조건 수정으로 이동</a></div></div>
+        </form>
+        <div id="seeker-status" class="status">아직 저장하지 않았습니다. 저장하면 세션과 구직자 프로필 ID가 생성됩니다.</div>
+      </section>
+      <aside class="panel">
+        <div class="kicker">Live State</div>
+        <h2 style="margin:8px 0 18px">데모 진행 상태</h2>
+        <div class="timeline">
+          <div class="timeline-item active" data-flow="seeker"><div class="timeline-dot">1</div><div><div class="timeline-title">구직자 프로필</div><div class="timeline-copy">현재 페이지에서 입력·저장</div></div></div>
+          <div class="timeline-item" data-flow="company"><div class="timeline-dot">2</div><div><div class="timeline-title">기업 프로필</div><div class="timeline-copy">다음 단계에서 입력·저장</div></div></div>
+          <div class="timeline-item" data-flow="match"><div class="timeline-dot">3</div><div><div class="timeline-title">에이전트 매칭</div><div class="timeline-copy">두 프로필이 있으면 추천/조율 가능</div></div></div>
+        </div>
+        <div class="card" style="margin-top:18px"><h3>저장된 ID</h3><p>세션: <span class="mono" id="flow-session">-</span></p><p>구직자: <span class="mono" id="flow-seeker-id">-</span></p><p>기업: <span class="mono" id="flow-company-id">-</span></p></div>
+        <div class="card" style="margin-top:18px"><h3>사용 데이터</h3><p>충남 산업권·직무 코드·임금 통계·생활권 지표를 매칭 점수에 반영합니다.</p></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap">구직자 에이전트 · 상세 프로필 수정 · 결과는 실제 API/DB로 생성</div></footer>
+  <script src="./app.js"></script>
+  <script>
+    JB.startFlow(); JB.renderFlowState();
+    document.getElementById('fill-test').addEventListener('click', function(){
+      const values={name:'테스트 구직자 A',email:'test-seeker@example.com',homeDistrict:'충청남도',desiredRole:'데이터 분석가',yearsExp:'신입~1년',commuteLimitMinutes:'45',skills:'Python, SQL, 데이터 시각화, Excel, FastAPI',skillGaps:'클라우드 운영, MLOps, 실무 프로젝트 경험',desiredWorkType:'하이브리드',salaryExpectation:'3,600만원 이상',targetDistricts:'충청남도, 첨단산단, 상무지구',avoidConditions:'교육 없는 즉시 투입, 잦은 야근'};
+      Object.entries(values).forEach(([k,v])=>{const el=document.querySelector('[name="'+k+'"]'); if(el) el.value=v;});
+    });
+    document.getElementById('seeker-form').addEventListener('submit', async function(event){
+      event.preventDefault();
+      try{
+        JB.setStatus('seeker-status','저장 중입니다. 세션을 만들고 구직자 프로필을 DB에 기록합니다.','');
+        const sessionId = await JB.ensureSession();
+        const seeker = JB.readSeekerForm(event.currentTarget);
+        const result = await JB.api('/seekers', {method:'POST', body:JSON.stringify({sessionId, seeker})});
+        localStorage.setItem(JB.keys.seekerId, result.seekerProfileId);
+        JB.setJson(JB.keys.seeker, result.seeker || seeker);
+        JB.setStatus('seeker-status','<b>저장 완료</b><br>구직자 프로필 ID: <span class="mono">'+JB.esc(result.seekerProfileId)+'</span><br><a class="btn small primary" style="margin-top:10px" href="./company.html">기업 가입/조건 수정하기 →</a>','ok');
+        JB.renderFlowState();
+      }catch(err){JB.setStatus('seeker-status','저장 실패: '+JB.esc(err.message),'err');}
+    });
+  </script>
+</body>
+</html>

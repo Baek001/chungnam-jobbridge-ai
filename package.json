@@ -1,0 +1,28 @@
+{
+  "name": "chungnam-jobbridge-ai",
+  "version": "1.0.0",
+  "description": "충남 공공데이터 기반 AI 구인·구직 매칭 에이전트",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check db.js && node --check lib/gemini.js && node --check lib/employment-data-service.js && node --check lib/recommendation-engine.js && node --check scripts/prepare-employment-data.js && node --check scripts/recommendation-smoke-assertions.mjs && node --check scripts/smoke-local-product.mjs && node --check scripts/smoke-cloudflare-functions.mjs && node --input-type=module --check < functions/api/[[path]].js && node scripts/prepare-employment-data.js --check-only && npm test",
+    "check:product": "npm run check && node scripts/smoke-local-product.mjs && node scripts/smoke-cloudflare-functions.mjs",
+    "check:gemini": "npm run check && node scripts/smoke-local-product.mjs --require-live-gemini",
+    "setup:gemini": "node scripts/setup-gemini-env.mjs",
+    "prepare-employment-data": "node scripts/prepare-employment-data.js",
+    "cf:dev": "npx wrangler pages dev public",
+    "cf:d1:migrate:local": "npx wrangler d1 migrations apply chungnam-jobbridge-db --local",
+    "cf:d1:migrate:remote": "npx wrangler d1 migrations apply chungnam-jobbridge-db --remote",
+    "cf:deploy": "npx wrangler pages deploy public --project-name chungnam-jobbridge-ai",
+    "test": "node scripts/test-chungnam-separation.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.90.1"
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "occupationName": "일반의사",
+    "wageTop25": "10000",
+    "wageMedian": "8500",
+    "wageBottom25": "7635",
+    "sourceId": "keis_wage_by_occupation"
+  },
+  {
+    "occupationName": "한의사",
+    "wageTop25": "14000",
+    "wageMedian": "9324",
+    "wageBottom25": "8000",
+    "sourceId": "keis_wage_by_occupation"
+  },
+  {
+    "occupationName": "변호사",
+    "wageTop25": "9921",
+    "wageMedian": "7770",
+    "wageBottom25": "6767",
+    "sourceId": "keis_wage_by_occupation"
+  },
+  {
+    "occupationName": "회계사",
+    "wageTop25": "8903",
+    "wageMedian": "7770",
+    "wageBottom25": "6216",
+    "sourceId": "keis_wage_by_occupation"
+  },
+  {
+    "occupationName": "노무사",
+    "wageTop25": "6900",
+    "wageMedian": "5076",
+    "wageBottom25": "4144",
+    "sourceId": "keis_wage_by_occupation"
+  },
+  {
+    "occupationName": "법무사 및 집행관",
+    "wageTop25": "8100",
+    "wageMedian": "6617",
+    "wageBottom25": "5180",
+    "sourceId": "keis_wage_by_occupation"
+  },
+  {
+    "occupationName": "감정평가사",
+    "wageTop25": "8394",
+    "wageMedian": "6767",
+    "wageBottom25": "6000",
+    "sourceId": "keis_wage_by_occupation"
+  },
+  {
+    "occupationName": "세무사",
+    "wageTop25": "8288",
+    "wageMedian": "6750",
+    "wageBottom25": "5395",
+    "sourceId": "keis_wage_by_occupation"
+  },
+  {
+    "occupationName": "관세사",
+    "wageTop25": "6358",
+    "wageMedian": "5180",
+    "wageBottom25": "4455",
+    "sourceId": "keis_wage_by_occupation"
+  },
+  {
+    "occupationName": "약사",
+    "wageTop25": "7459",
+    "wageMedian": "6500",
+    "wageBottom25": "4662",
+    "sourceId": "keis_wage_by_occupation"
+  }
+]

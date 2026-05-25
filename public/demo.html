@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>에이전트 데모 — 충남잡브릿지 AI / Chungnam JobBridge AI</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <nav class="nav"><div class="wrap nav-in"><a class="brand" href="./index.html"><span class="logo">CN</span><span>충남잡브릿지 AI</span></a><div class="nav-links"><a href="./index.html#data">활용 데이터</a><a href="./seeker.html">구직자 가입</a><a href="./company.html">기업 가입</a><a class="pill mint" href="./demo.html">에이전트 데모</a></div></div></nav>
+  <main class="app-shell">
+    <div class="wrap app-grid">
+      <section class="panel light">
+        <div class="kicker">Zero-input Service Demo</div>
+        <h1 class="h2">사람이 직접 입력하지 않아도<br>가입 후 서비스 흐름을 바로 봅니다</h1>
+        <p class="sub">아래 버튼만 누르면 데모 계정이 자동 생성되고, 충남잡브릿지 에이전트가 가상 구직자·기업 후보군을 탐색한 뒤 충남 공공데이터로 충남 직무·임금·산업수요·훈련 가능성을 검증해 추천과 최종면접 전 체크리스트를 보여줍니다.</p>
+        <div class="hero-actions">
+          <button class="btn primary" type="button" id="start-seeker-demo">구직자 자동 가입 데모 →</button>
+          <button class="btn ghost" type="button" id="start-company-demo">기업 자동 가입 데모 →</button>
+        </div>
+        <div id="demo-status" class="status">이 데모는 실제 사람이 정보를 입력하지 않아도, 서비스 흐름 확인용 가상 구직자·기업 프로필을 자동 생성합니다.</div>
+      </section>
+      <aside class="panel">
+        <div class="kicker">Agent Flow</div>
+        <h2 style="margin:8px 0 18px">최종면접 직전까지</h2>
+        <div class="timeline">
+          <div class="timeline-item active"><div class="timeline-dot">1</div><div><div class="timeline-title">간편 가입</div><div class="timeline-copy">아이디/비밀번호만으로 입장, 인증 절차 없음</div></div></div>
+          <div class="timeline-item active"><div class="timeline-dot">2</div><div><div class="timeline-title">에이전트 탐색</div><div class="timeline-copy">구직자 조건과 기업 조건을 후보군에서 탐색</div></div></div>
+          <div class="timeline-item active"><div class="timeline-dot">3</div><div><div class="timeline-title">충남 공공데이터 검증</div><div class="timeline-copy">충남 직무·임금·산업수요·훈련 가능성을 기준으로 점수화</div></div></div>
+          <div class="timeline-item active"><div class="timeline-dot">4</div><div><div class="timeline-title">쌍방 추천</div><div class="timeline-copy">회사/인재 후보를 점수와 설명으로 정렬</div></div></div>
+          <div class="timeline-item active"><div class="timeline-dot">5</div><div><div class="timeline-title">면접 전 패키지</div><div class="timeline-copy">조율 포인트와 체크리스트를 정리</div></div></div>
+        </div>
+      </aside>
+    </div>
+    <div class="wrap" style="margin-top:22px"><div id="demo-result"><div class="empty"><b>아직 데모를 실행하지 않았습니다.</b><br>버튼 한 번으로 가입 후 서비스 흐름을 확인하세요.</div></div></div>
+  </main>
+  <footer class="footer"><div class="wrap">Chungnam JobBridge AI · 에이전트 데모 · 리포트는 보조 산출물입니다.</div></footer>
+  <script src="./app.js"></script>
+  <script>
+    async function runDemo(role){
+      const label = role === 'company' ? '기업' : '구직자';
+      try{
+        JB.setStatus('demo-status', label+' 데모 계정을 만들고 에이전트가 후보를 탐색하고 있습니다. 공공데이터 기준으로 충남 직무·임금·산업수요·훈련 가능성을 검증합니다.','');
+        const result = await JB.startAgentDemo(JB.defaultDemoCredential(role));
+        JB.setStatus('demo-status','<b>'+label+' 데모 완료</b><br>가입 → 에이전트 탐색 → 충남 공공데이터 검증 → 추천 → 최종면접 전 패키지까지 생성했습니다.','ok');
+        JB.renderAgentDemoResult(result, 'demo-result', role);
+      }catch(err){
+        const fallback = JB.demoFallbackResult(role, err);
+        JB.setStatus('demo-status','<b>'+label+' 데모를 시연용 결과로 표시했습니다.</b><br>API 응답이 지연되어도 버튼 클릭 후 서비스 흐름을 볼 수 있게 구성했습니다.','ok');
+        JB.renderAgentDemoResult(fallback, 'demo-result', role);
+      }
+    }
+    document.getElementById('start-seeker-demo').addEventListener('click', function(){runDemo('seeker');});
+    document.getElementById('start-company-demo').addEventListener('click', function(){runDemo('company');});
+    if(new URLSearchParams(location.search).has('autostart')) runDemo('seeker');
+  </script>
+</body>
+</html>

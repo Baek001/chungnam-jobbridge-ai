@@ -1,0 +1,47 @@
+[
+  {
+    "programId": "training_chungnam_ai_quality",
+    "title": "충남 AI·품질 데이터 실무 보완",
+    "provider": "충남잡브릿지 MVP 훈련 연계 예시",
+    "skills": [
+      "Python",
+      "SQL",
+      "AI",
+      "품질 데이터",
+      "데이터 분석"
+    ],
+    "recommendationScore": 85,
+    "sourceId": "chungnam_manufacturing_companies",
+    "evidence": "충남 제조 데이터 직무는 품질·설비 데이터 이해와 분석 역량을 교육형 온보딩으로 보완하기 좋습니다."
+  },
+  {
+    "programId": "training_chungnam_mobility_iot",
+    "title": "충남 모빌리티·IoT 데이터 온보딩",
+    "provider": "충남잡브릿지 MVP 훈련 연계 예시",
+    "skills": [
+      "IoT",
+      "MES",
+      "설비",
+      "SQL",
+      "제조 데이터"
+    ],
+    "recommendationScore": 83,
+    "sourceId": "chungnam_attracted_companies",
+    "evidence": "아산·천안권 제조/모빌리티 기업군 매칭에서는 현장 데이터와 설비 지표 이해가 핵심 보완 항목입니다."
+  },
+  {
+    "programId": "training_chungnam_weather_safety",
+    "title": "충남 기상·현장안전 리스크 체크",
+    "provider": "충남잡브릿지 MVP 훈련 연계 예시",
+    "skills": [
+      "안전",
+      "기상",
+      "현장관리",
+      "통근",
+      "운영"
+    ],
+    "recommendationScore": 80,
+    "sourceId": "kma_asos_weather_observation",
+    "evidence": "폭염·강수·강풍 같은 기상 조건은 현장직·교대직·통근 조건 조율에 필요한 면접 전 확인 항목입니다."
+  }
+]

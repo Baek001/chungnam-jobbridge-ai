@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>에이전트 매칭 — 충남잡브릿지 AI / Chungnam JobBridge AI</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <nav class="nav"><div class="wrap nav-in"><a class="brand" href="./index.html"><span class="logo">CN</span><span>충남잡브릿지 AI</span></a><div class="nav-links"><a href="./demo.html">에이전트 데모</a><a href="./seeker.html">구직자 가입</a><a href="./company.html">기업 가입</a><a href="./index.html#data">활용 데이터</a></div></div></nav>
+  <main class="app-shell">
+    <div class="wrap app-grid">
+      <section>
+        <div class="panel">
+          <div class="kicker">Agent Matching</div>
+          <h1 class="h2">에이전트 매칭 결과와 면접 전 패키지</h1>
+          <p class="sub">이 화면은 에이전트가 찾은 구직자·기업 조합을 충남 공공데이터로 검증한 상세 근거를 보여줍니다. 리포트는 주 기능이 아니라 추천 점수, 조건 조율, 최종면접 전 체크리스트를 설명하는 보조 산출물입니다.</p>
+          <div class="grid-2" style="margin-top:22px">
+            <div class="card"><h3>구직자 프로필</h3><p class="mono" id="flow-seeker-id">아직 없음</p><p id="seeker-preview" class="hint"></p></div>
+            <div class="card"><h3>기업 프로필</h3><p class="mono" id="flow-company-id">아직 없음</p><p id="company-preview" class="hint"></p></div>
+          </div>
+          <div class="hero-actions">
+            <button id="run-match" class="btn primary">에이전트 매칭 실행하기 →</button>
+            <a class="btn ghost" href="./seeker.html">구직자 가입</a>
+            <a class="btn ghost" href="./company.html">기업 가입</a>
+          </div>
+          <div id="match-status" class="status">구직자 가입 경로와 기업 가입 경로가 모두 저장되어 있으면 에이전트 매칭과 면접 전 패키지를 생성할 수 있습니다.</div>
+        </div>
+        <div id="match-result" style="margin-top:22px">
+          <div class="empty"><b>아직 생성된 에이전트 매칭 결과가 없습니다.</b><br>데모 페이지에서 입력 없이 흐름을 만들거나, 프로필을 직접 저장한 뒤 버튼을 누르세요.</div>
+        </div>
+      </section>
+      <aside class="panel light">
+        <div class="kicker">Evidence Panel</div>
+        <h2 style="margin:8px 0 18px">에이전트 판단에 쓰인 데이터 근거</h2>
+        <div class="timeline">
+          <div class="timeline-item" data-flow="seeker"><div class="timeline-dot">1</div><div><div class="timeline-title">구직자 DB 저장</div><div class="timeline-copy">희망 직무·역량·조건</div></div></div>
+          <div class="timeline-item" data-flow="company"><div class="timeline-dot">2</div><div><div class="timeline-title">기업 DB 저장</div><div class="timeline-copy">채용 직무·필수 역량·보상</div></div></div>
+          <div class="timeline-item" data-flow="match"><div class="timeline-dot">3</div><div><div class="timeline-title">공공데이터 + 조건 조율</div><div class="timeline-copy">충남 직무·임금·산업수요·훈련 가능성 판단 기준</div></div></div>
+        </div>
+        <div class="card" style="margin-top:18px"><h3>API 상태</h3><p>runtime: <span class="mono" id="health-runtime">-</span></p><p>db: <span class="mono" id="health-db">-</span></p><p>ai: <span class="mono" id="health-ai">-</span></p></div>
+        <div id="source-list" class="data-list" style="grid-template-columns:1fr;margin-top:18px"></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap">에이전트 매칭 · 리포트는 보조 산출물 · 최종 판단은 사람에게 있습니다.</div></footer>
+  <script src="./app.js"></script>
+  <script>
+    JB.renderHealth(); JB.renderSources(); JB.renderFlowState();
+    function updatePreview(){
+      const seeker=JB.getJson(JB.keys.seeker, {}), company=JB.getJson(JB.keys.company, {});
+      document.getElementById('seeker-preview').textContent = seeker.name ? [seeker.name, seeker.role || seeker.desiredRole, (seeker.skills||[]).slice(0,3).join('/')].filter(Boolean).join(' · ') : '구직자 페이지에서 먼저 저장하세요.';
+      document.getElementById('company-preview').textContent = company.name ? [company.name, company.position, (company.requiredSkills||[]).slice(0,3).join('/')].filter(Boolean).join(' · ') : '기업 페이지에서 먼저 저장하세요.';
+      const last=JB.getJson(JB.keys.match, null); if(last) JB.renderMatchResult(last);
+    }
+    updatePreview();
+    document.getElementById('run-match').addEventListener('click', async function(){
+      const seekerProfileId = localStorage.getItem(JB.keys.seekerId);
+      const companyProfileId = localStorage.getItem(JB.keys.companyId);
+      if(!seekerProfileId || !companyProfileId){
+        JB.setStatus('match-status','구직자와 기업 프로필이 모두 필요합니다. 데모 페이지에서 입력 없이 흐름을 만들거나 두 수정 페이지에서 직접 저장하세요.','err');
+        return;
+      }
+      try{
+        JB.setStatus('match-status','에이전트 매칭을 실행 중입니다. DB에서 두 프로필을 불러오고 충남 직무·임금·산업수요·훈련 가능성을 공공데이터 기준으로 계산합니다.','');
+        const sessionId = await JB.ensureSession();
+        const result = await JB.api('/matches/run', {method:'POST', body:JSON.stringify({sessionId, seekerProfileId, companyProfileId})});
+        localStorage.setItem(JB.keys.matchId, result.matchRunId);
+        JB.setJson(JB.keys.match, result);
+        JB.setStatus('match-status','<b>생성 완료</b><br>매칭 실행 ID: <span class="mono">'+JB.esc(result.matchRunId)+'</span>','ok');
+        JB.renderFlowState();
+        JB.renderMatchResult(result);
+      }catch(err){JB.setStatus('match-status','생성 실패: '+JB.esc(err.message),'err');}
+    });
+
+    async function runCaptureFlow(){
+      if(!new URLSearchParams(location.search).has('capture')) return;
+      try{
+        JB.setStatus('match-status','사업계획서 캡처용 데모 프로필을 실제 API/DB에 저장하고 에이전트 매칭을 생성 중입니다.','');
+        const session = await JB.api('/sessions', {method:'POST', body:JSON.stringify({metadata:{source:'business-plan-capture'}})});
+        const sessionId = session.session.id;
+        localStorage.setItem(JB.keys.session, sessionId);
+        const seeker = await JB.api('/seekers', {method:'POST', body:JSON.stringify({sessionId,seeker:{name:'사업계획서 테스트 구직자',email:'capture-seeker@example.com',homeDistrict:'충청남도',desiredRole:'데이터 분석가',yearsExp:'신입~1년',skills:['Python','SQL','데이터 시각화','FastAPI'],skillGaps:['클라우드','MLOps'],desiredWorkType:'하이브리드',salaryExpectation:'3600만원 이상',targetDistricts:['충청남도','첨단산단'],avoidConditions:['교육 없는 즉시 투입']}})});
+        const company = await JB.api('/companies', {method:'POST', body:JSON.stringify({sessionId,company:{name:'사업계획서 테스트 기업',contact:'채용담당자',email:'capture-company@example.com',officeDistrict:'충청남도',industry:'AI SaaS / 데이터 서비스',position:'주니어 데이터 분석가',requiredSkills:['Python','SQL','데이터 시각화'],niceToHave:['클라우드','FastAPI'],workPolicy:'하이브리드',salaryRange:'3500~4200만원',trainingSupport:true}})});
+        localStorage.setItem(JB.keys.seekerId, seeker.seekerProfileId);
+        localStorage.setItem(JB.keys.companyId, company.companyProfileId);
+        JB.setJson(JB.keys.seeker, seeker.seeker);
+        JB.setJson(JB.keys.company, company.company);
+        const result = await JB.api('/matches/run', {method:'POST', body:JSON.stringify({sessionId,seekerProfileId:seeker.seekerProfileId,companyProfileId:company.companyProfileId})});
+        localStorage.setItem(JB.keys.matchId, result.matchRunId);
+        JB.setJson(JB.keys.match, result);
+        JB.renderFlowState();
+        updatePreview();
+        JB.renderMatchResult(result);
+        JB.setStatus('match-status','<b>캡처용 에이전트 매칭 생성 완료</b><br>실제 API/DB로 생성된 데모 매칭 결과입니다.','ok');
+        window.__JOBBRIDGE_CAPTURE_READY = true;
+      }catch(err){
+        JB.setStatus('match-status','캡처용 에이전트 매칭 생성 실패: '+JB.esc(err.message),'err');
+        window.__JOBBRIDGE_CAPTURE_READY = false;
+      }
+    }
+    runCaptureFlow();
+  </script>
+</body>
+</html>

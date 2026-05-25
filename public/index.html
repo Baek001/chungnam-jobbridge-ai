@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>충남잡브릿지 AI / Chungnam JobBridge AI — 충남 공공데이터 기반 AI 매칭 에이전트</title>
+  <meta name="description" content="구직자·기업 에이전트가 충남 공공데이터를 판단 기준으로 삼아 알맞은 회사와 인재를 찾아 최종면접 직전까지 지원하는 MVP">
+  <style>
+    :root{
+      --bg:#FFFFFF;--paper:#F8FAFC;--ink:#0F172A;--muted:#6B7280;
+      --line:rgba(0,0,0,.08);--mint:#059669;--shadow:0 4px 24px rgba(0,0,0,.07);
+      --radius:28px;--radius-sm:16px;--max:1180px;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#FFFFFF;color:#0F172A;min-height:100vh;letter-spacing:-.025em}
+    a{color:inherit;text-decoration:none}
+    button{cursor:pointer;border:0;font:inherit}
+
+    /* ── 네비게이션 ── */
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.08)}
+    .nav-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.04em;color:#0F172A}
+    .logo{width:38px;height:38px;border-radius:12px;background:#059669;display:grid;place-items:center;color:#fff;font-weight:950;font-size:14px}
+    .nav-links{display:flex;align-items:center;gap:16px;color:#6B7280;font-size:14px}
+    .nav-links a:hover{color:#0F172A}
+    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,0,0,.1);background:#F8FAFC;border-radius:999px;padding:8px 14px;color:#6B7280;font-size:13px}
+    .pill.mint{color:#fff;background:#059669;border-color:transparent;font-weight:700}
+
+    /* ── 히어로 ── */
+    .hero{padding:80px 0 60px}
+    .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:56px;align-items:center}
+    .hero-copy{min-width:0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(5,150,105,.22);background:rgba(5,150,105,.07);color:#065f46;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;margin-bottom:24px}
+    .h1{font-size:clamp(42px,7vw,80px);line-height:.96;margin:0 0 24px;letter-spacing:-.07em;color:#0F172A}
+    .grad{color:#059669}
+    .lead{color:#374151;font-size:clamp(17px,2.1vw,21px);line-height:1.7;max-width:640px;margin:0 0 32px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+    .demo-preview{border:1px solid rgba(0,0,0,.08);background:#fff;border-radius:30px;padding:22px;box-shadow:0 18px 70px rgba(15,23,42,.10)}
+    .demo-preview-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .demo-preview-title{font-size:13px;font-weight:900;color:#0F172A}
+    .demo-preview-badge{border-radius:999px;background:#ecfdf5;color:#047857;padding:7px 10px;font-size:11px;font-weight:900}
+    .match-card{border:1px solid rgba(15,23,42,.08);border-radius:22px;padding:18px;background:#F8FAFC;margin-bottom:14px}
+    .match-card h3{font-size:19px;letter-spacing:-.04em;margin:0 0 6px;color:#111827}
+    .match-card p{font-size:13px;line-height:1.6;color:#64748b;margin:0}
+    .score-row{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:center;margin:16px 0}
+    .score-circle{width:78px;height:78px;border-radius:50%;background:conic-gradient(#059669 0 302deg,#E5E7EB 302deg);display:grid;place-items:center;color:#064E3B;font-size:24px;font-weight:950}
+    .score-copy b{display:block;font-size:14px;color:#111827;margin-bottom:5px}.score-copy span{display:block;color:#64748b;font-size:12px;line-height:1.55}
+    .mini-log{display:grid;gap:9px;margin-top:12px}.mini-log div{display:flex;gap:9px;align-items:flex-start;color:#475569;font-size:12px;line-height:1.45}.mini-log i{width:18px;height:18px;border-radius:7px;background:#DCFCE7;color:#059669;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;flex:0 0 auto}
+    .demo-preview-actions{display:flex;gap:8px;margin-top:16px}.demo-preview-actions .btn{flex:1;padding:11px 12px;font-size:13px;border-radius:12px}
+
+    /* ── 버튼 ── */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 20px;font-weight:800;font-size:15px;transition:transform .15s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:#059669;color:#fff;box-shadow:0 4px 14px rgba(5,150,105,.28)}
+    .btn.ghost{background:#F1F5F9;color:#1e293b;border:1px solid rgba(0,0,0,.1);box-shadow:none}
+    .btn.small{padding:9px 14px;border-radius:10px;font-size:13px}
+
+    /* ── 배지 ── */
+    .badge-row{display:flex;flex-wrap:wrap;gap:8px}
+    .badge{display:inline-flex;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:6px 12px;font-size:12px;color:#475569;background:#F8FAFC}
+
+    /* ── 섹션 공통 ── */
+    .section{padding:68px 0;background:#FFFFFF}
+    .section.paper{background:#F8FAFC}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
+    .kicker{color:#059669;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.12em;margin-bottom:6px}
+    .section.paper .kicker{color:#047857}
+    .h2{font-size:clamp(28px,4vw,52px);line-height:1.05;margin:0;letter-spacing:-.06em;color:#0F172A}
+    .sub{color:#6B7280;font-size:16px;line-height:1.75;max-width:680px;margin:0}
+    .section.paper .sub{color:#4b5563}
+
+    /* ── 그리드 & 카드 ── */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{border:1px solid rgba(0,0,0,.08);background:#FFFFFF;border-radius:var(--radius);padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+    .section.paper .card{background:#FFFFFF}
+    .card h3{margin:0 0 10px;font-size:20px;letter-spacing:-.04em;color:#111827;font-weight:800}
+    .card p{margin:0;color:#536071;line-height:1.7;font-size:15px}
+    .hint{color:#6B7280;font-size:13px;line-height:1.55}
+    .metric{font-size:36px;font-weight:950;letter-spacing:-.06em;margin:8px 0 4px;color:#059669}
+    .section.paper .metric{color:#0f766e}
+
+    /* ── 데이터 소스 목록 ── */
+    .data-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .source-card{border:1px solid rgba(0,0,0,.08);background:#FFFFFF;border-radius:18px;padding:18px}
+    .source-card strong{display:block;font-size:14px;margin-bottom:6px;color:#111827;font-weight:700}
+    .source-card p{font-size:13px;line-height:1.6;color:#6B7280;margin:0}
+
+    /* ── 앱 그리드 & 패널 ── */
+    .app-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.7fr);gap:24px;align-items:start}
+    .panel{border:1px solid rgba(0,0,0,.08);background:#FFFFFF;border-radius:24px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+
+    /* ── 타임라인 ── */
+    .timeline{display:flex;flex-direction:column;gap:14px}
+    .timeline-item{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+    .timeline-dot{width:36px;height:36px;border-radius:12px;background:rgba(5,150,105,.1);color:#059669;display:grid;place-items:center;font-weight:900;font-size:14px}
+    .timeline-item.active .timeline-dot{background:rgba(5,150,105,.15);color:#059669}
+    .timeline-title{font-weight:800;color:#111827;font-size:15px}
+    .timeline-copy{color:#4B5563;font-size:13px;line-height:1.65;margin-top:3px}
+
+    /* ── 푸터 ── */
+    .footer{padding:32px 0;border-top:1px solid rgba(0,0,0,.08);color:#9CA3AF;font-size:13px}
+
+    /* ── 모바일 ── */
+    .mobile-only{display:none}
+    @media (max-width:920px){
+      .hero-layout,.app-grid{grid-template-columns:1fr}
+      .demo-preview{margin-top:8px}
+      .grid-3,.grid-2,.data-list{grid-template-columns:1fr}
+      .section-head{display:block}
+      .nav-links{display:none}
+      .mobile-only{display:inline-flex}
+      .hero{padding-top:48px}
+      .h1{font-size:42px}
+      .wrap{width:min(var(--max),calc(100% - 28px))}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./index.html"><span class="logo">CN</span><span>충남잡브릿지 AI</span></a>
+      <div class="nav-links">
+        <a href="#flow">서비스 흐름</a>
+        <a href="#data">활용 데이터</a>
+        <a href="./demo.html">데모</a>
+        <a href="./seeker.html">구직자 가입</a>
+        <a href="./company.html">기업 가입</a>
+        <a class="pill mint" href="./demo.html">간편 가입</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <div class="eyebrow">충남 공공데이터 × AI 에이전트 MVP</div>
+        <h1 class="h1">수개월 걸리던<br>구인·구직 탐색을<br><span class="grad">하루이틀 안에</span><br>압축합니다.</h1>
+        <p class="lead">충남잡브릿지 AI는 구직자와 기업이 각자의 에이전트를 만들면, 에이전트가 사람 대신 후보를 탐색하고 충남 공공데이터로 직무·임금·산업수요·훈련 가능성을 검증해 가장 알맞은 회사나 인재를 추천합니다.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="./demo.html">데모 바로 보기 →</a>
+          <a class="btn ghost" href="#flow">작동 방식 보기</a>
+        </div>
+        <div class="badge-row">
+          <span class="badge">충남 IT 직무</span>
+          <span class="badge">충남 데이터 직무</span>
+          <span class="badge">충남 훈련 연계</span>
+          <span class="badge">채용 결정 자동화 아님</span>
+        </div>
+      </div>
+      <aside class="demo-preview" aria-label="충남잡브릿지 AI 데모 미리보기">
+        <div class="demo-preview-top">
+          <div class="demo-preview-title">데모 미리보기</div>
+          <div class="demo-preview-badge">실시간 흐름</div>
+        </div>
+        <div class="match-card">
+          <h3>AI 데이터 분석가 ↔ 천안 AI 서비스 스튜디오</h3>
+          <p>구직자·기업 에이전트가 후보를 탐색하고 충남 공공데이터로 면접 전 적합도를 검증합니다.</p>
+          <div class="score-row">
+            <div class="score-circle">84</div>
+            <div class="score-copy"><b>진행 추천</b><span>직무·임금·산업수요·훈련 가능성 기준으로 사전 검토 통과</span></div>
+          </div>
+        </div>
+        <div class="mini-log">
+          <div><i>1</i><span>아이디와 비밀번호만으로 데모 계정 자동 생성</span></div>
+          <div><i>2</i><span>구직자 에이전트가 충남 기업 후보군 탐색</span></div>
+          <div><i>3</i><span>기업 에이전트가 역량·조건 충돌 확인</span></div>
+          <div><i>4</i><span>Gemini가 면접 전 체크리스트와 조율 포인트 정리</span></div>
+        </div>
+        <div class="demo-preview-actions">
+          <a class="btn primary" href="./demo.html?autostart=1">자동 데모</a>
+          <a class="btn ghost" href="./match.html">매칭 화면</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <section id="flow" class="section paper">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">서비스 흐름</div>
+          <h2 class="h2">가입 후 서비스 흐름을<br>바로 확인할 수 있습니다</h2>
+        </div>
+        <p class="sub">데모는 가상 프로필을 자동 생성해 에이전트 탐색·충남 공공데이터 검증·추천·면접 전 패키지 생성까지 실제 흐름을 보여줍니다.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>1. 간편 가입</h3>
+          <p>아이디와 비밀번호만으로 계정을 만들고 바로 입장합니다. 이메일 인증이나 별도 승인 절차 없이 바로 시작합니다.</p>
+          <div class="badge-row" style="margin-top:16px"><a class="btn small primary" href="./demo.html">데모 계정 시작</a></div>
+        </article>
+        <article class="card">
+          <h3>2. 후보 탐색</h3>
+          <p>구직자·기업 에이전트가 조건에 맞는 후보를 찾고, 충남 공공데이터를 기준으로 적합성을 검증합니다.</p>
+          <div class="badge-row" style="margin-top:16px"><a class="btn small primary" href="./demo.html?autostart=1">자동 데모 보기</a></div>
+        </article>
+        <article class="card">
+          <h3>3. 데이터 판단</h3>
+          <p>충남 산업·직업·임금·생활권·훈련 데이터를 기준으로 이 매칭이 실제로 맞는지 점수화합니다.</p>
+          <div class="badge-row" style="margin-top:16px"><a class="btn small primary" href="#data">데이터 역할 보기</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="data" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">활용 데이터</div>
+          <h2 class="h2">충남 공공데이터는<br>판단의 기준입니다</h2>
+        </div>
+        <p class="sub">충남 공공데이터는 단순히 리포트에 붙는 자료가 아니라, 에이전트가 "이 회사와 이 사람이 실제로 맞는지" 판단하는 기준입니다.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="hint">데이터 출처</span>
+          <div id="metric-sources" class="metric">-</div>
+          <p>충청남도·공공데이터포털 공개 파일을 에이전트 판단 기준으로 사용</p>
+        </article>
+        <article class="card">
+          <span class="hint">직업·직종 코드</span>
+          <div id="metric-occupations" class="metric">-</div>
+          <p>구직자 희망직무와 기업 채용직무가 실제로 같은 직무군인지 확인</p>
+        </article>
+        <article class="card">
+          <span class="hint">임금 통계</span>
+          <div id="metric-wages" class="metric">-</div>
+          <p>희망 급여와 기업 제안 범위가 조율 가능한지 판단</p>
+        </article>
+      </div>
+      <div class="grid-2" style="margin-top:18px">
+        <article class="card"><h3>충남 산업수요 판단</h3><p>구인·구직 수급 지표로 해당 직무의 수요와 미스매치 가능성을 확인합니다.</p></article>
+        <article class="card"><h3>훈련·온보딩 판단</h3><p>부족 역량이 교육, 직업훈련, 기업 온보딩으로 보완 가능한지 확인합니다.</p></article>
+      </div>
+      <div id="source-list" class="data-list" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap app-grid">
+      <div>
+        <div class="kicker">왜 지금인가</div>
+        <h2 class="h2">충남 청년 구직자와 지역 중소기업 사이의<br>탐색 비용을 먼저 줄입니다.</h2>
+        <p class="sub" style="margin-top:12px">초기 MVP는 충남 AI·데이터·콘텐츠·제조 DX 직무와 지역 교육/훈련 연계가 필요한 케이스에 집중합니다. 채용을 자동 결정하지 않고, 서로 대화해볼 가치가 있는 조합과 사전 확인해야 할 충돌 조건을 보여줍니다.</p>
+      </div>
+      <div class="panel">
+        <div class="timeline">
+          <div class="timeline-item active">
+            <div class="timeline-dot">✓</div>
+            <div>
+              <div class="timeline-title">공공데이터 근거</div>
+              <div class="timeline-copy">충남 산업권, 직무 코드, 임금 통계, 생활권 지표를 추천 점수의 기준으로 사용</div>
+            </div>
+          </div>
+          <div class="timeline-item active">
+            <div class="timeline-dot">AI</div>
+            <div>
+              <div class="timeline-title">에이전트 분석</div>
+              <div class="timeline-copy">AI는 데이터 검증 결과를 해석해 조건 충돌과 조율안을 생성</div>
+            </div>
+          </div>
+          <div class="timeline-item active">
+            <div class="timeline-dot">↔</div>
+            <div>
+              <div class="timeline-title">사람 중심 판단</div>
+              <div class="timeline-copy">최종면접 진행과 채용 결정은 구직자와 기업이 직접 결정</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="wrap">Chungnam JobBridge AI · 충남 구인구직 에이전트 MVP · AI가 채용을 결정하지 않습니다.</div></footer>
+  <script src="./app.js"></script>
+  <script>JB.renderHealth(); JB.renderSources();</script>
+</body>
+</html>

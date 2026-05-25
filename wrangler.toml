@@ -1,0 +1,10 @@
+name = "chungnam-jobbridge-ai"
+compatibility_date = "2026-05-13"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "chungnam-jobbridge-db"
+database_id = "dc48d942-db8b-4e8d-a716-e5f48a98e23c"
+preview_database_id = "DB"
+migrations_dir = "migrations"
